@@ -334,8 +334,9 @@ manhattanplot.enrichResult <- function(
     df <- res$df
     
     if (!is.null(showCategory) && showCategory > 0) {
+        show_n <- resolve_show_n(showCategory, nrow(df))
         df_ord <- df[order(df$y, decreasing = TRUE), ]
-        hl_df <- head(df_ord, showCategory)
+        hl_df <- head(df_ord, show_n)
     } else {
         hl_df <- df[0, ]
     }
@@ -394,8 +395,9 @@ manhattanplot.compareClusterResult <- function(
     df <- res$df
 
     if (!is.null(showCategory) && showCategory > 0) {
+        show_n <- resolve_show_n(showCategory, nrow(df))
         df_ord <- df[order(df$y, decreasing = TRUE), ]
-        hl_df <- do.call(rbind, by(df_ord, df_ord[[facet]], head, n = showCategory))
+        hl_df <- do.call(rbind, by(df_ord, df_ord[[facet]], head, n = show_n))
     } else {
         hl_df <- df[0, ]
     }

@@ -76,8 +76,9 @@ setMethod("upsetplot", signature(x="mnseaResult"),
 #' @importFrom rlang check_installed
 upsetplot.enrichResult <- function(x, n=10, ...) {
     df <- as.data.frame(x)
-    id <- df$ID[1:n]
-    des <- df$Description[1:n]
+    n <- resolve_show_n(n, nrow(df))
+    id <- df$ID[seq_len(n)]
+    des <- df$Description[seq_len(n)]
     glist <- geneInCategory(x)[id]
     names(glist) <- des
     ## g <- unique(unlist(glist))
