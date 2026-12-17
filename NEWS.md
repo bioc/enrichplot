@@ -1,3 +1,15 @@
+# enrichplot 2.0.1
+
++ Patch release for Bioconductor RELEASE_3_24: backports user-visible bug fixes from devel while keeping the 2.0.0 interface (2026-12-17, Thu)
++ plot term selection now reads the cutoff-filtered result table instead of the full `@result` slot: `barplot()`, `heatplot()`, `cnetplot()` and `dotplot()` no longer draw terms that fail the result's pvalue/qvalue cutoffs, and `emapplot()`, `treeplot()` and `ssplot()` no longer stop with "subscript out of bounds" when more terms were tested than passed the cutoffs (#349, 2026-12-17, Thu)
++ `showCategory = Inf` means "all categories" again in `dotplot()`, `upsetplot()`, `volplot()`, `manhattanplot()` and related plots (#348, 2026-12-17, Thu)
++ `cnetplot()` accepts term IDs in `showCategory`; previously an ID selection produced an empty graph (2026-12-17, Thu)
++ `gseaplot2()` draws a zero baseline on the running enrichment score panel, matching `gseaplot()` (#199, 2026-12-17, Thu)
++ `goplot()` validates the result ontology before setup and reports an actionable error; new `subset_ontology()` extracts one ontology from a mixed `GOALL` result, and single-term GO plots no longer fail (#140, 2026-12-17, Thu)
++ `treeplot()` heatmaps grow with the number of columns and rotate labels for more than two groups (#274), and keep full term labels for single-term clusters (2026-12-17, Thu)
++ `set_enrichplot_color()` accepts explicit `limits` in the original data scale, validated against the selected transform (#285, 2026-12-17, Thu)
++ `dotplot()` documents that `size = "count"` means foreground genes for ORA and leading-edge genes for GSEA, not pathway size (#305, 2026-12-17, Thu)
+
 # enrichplot 1.99.8
 
 + `emapplot()` / `ssplot()` no longer require the suggested `ggforce` package,
