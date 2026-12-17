@@ -21,6 +21,8 @@ goplot(
   color = "p.adjust",
   layout = igraph::layout_with_sugiyama,
   geom = "text",
+  node_label = "term",
+  colors = NULL,
   ...
 )
 
@@ -30,6 +32,8 @@ goplot(
   color = "p.adjust",
   layout = igraph::layout_with_sugiyama,
   geom = "text",
+  node_label = "term",
+  colors = NULL,
   ...
 )
 }
@@ -46,6 +50,11 @@ goplot(
 \item{geom}{label geom, one of 'label' or 'text'}
 
 \item{...}{additional parameters.}
+
+\item{node_label}{one of \code{"term"}, \code{"id"} or \code{"all"}; which text to draw
+inside GO term nodes.}
+
+\item{colors}{optional color vector overriding the significance palette.}
 }
 \value{
 ggplot object

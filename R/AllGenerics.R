@@ -209,6 +209,9 @@ setGeneric(
 #' @inheritParams enrichplot-term-params
 #' @param layout layout of the map
 #' @param geom label geom, one of 'label' or 'text'
+#' @param node_label one of `"term"`, `"id"` or `"all"`; which text to draw
+#'   inside GO term nodes.
+#' @param colors optional color vector overriding the significance palette.
 #' @param ... additional parameters.
 #' @return ggplot object
 #' @export
